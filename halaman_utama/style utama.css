@@ -1,0 +1,402 @@
+/* --- Reset & Variabel Global --- */
+:root {
+    --primary-blue: #0d2a4d;
+    --primary-yellow: #fecb3e;
+    --dark-blue-card: #2c4a6c;
+    --text-light: #ffffff;
+    --text-dark: #333333;
+    --text-secondary: #555555;
+    --bg-light: #f9faff;
+    --border-light: #eeeeee;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- Utilitas --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+section {
+    padding: 4rem 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: 2.2rem;
+    color: var(--primary-blue);
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--primary-yellow);
+    margin: 0.5rem auto 0;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+    margin-top: -2.5rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* --- Header & Navigasi (STATIS - TANPA HOVER KUNING) --- */
+.navbar {
+    background: #0d2a4d;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-bmkg {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-light);
+}
+
+.logo-bmkg img {
+    height: 55px; /* Sesuaikan ukuran */
+    width: auto;
+    display: block;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.main-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.sub-title {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    max-width: 200px; /* Agar teks panjang turun ke bawah */
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .sub-title {
+        display: none; /* Sembunyikan teks panjang di HP agar tidak sempit */
+    }
+}
+
+.nav-menu li {
+    margin-left: 20px; /* Jarak antar menu */
+}
+
+.nav-menu {
+    list-style: none; /* Menghilangkan titik-titik/bullets */
+    display: flex;    /* Membuat menu berjajar ke samping */
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.nav-menu li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* MENGHAPUS EFEK WARNA KUNING & KOTAK SAAT HOVER */
+.nav-menu li a:hover {
+   background: rgba(255, 255, 255, 0.1) !important; /* Kotak transparan tipis */
+    color: var(--primary-yellow) !important; /* Teks berubah jadi Kuning Emas */
+    cursor: pointer;
+}
+
+/* Tetap mempertahankan gaya untuk menu yang sedang aktif (Beranda) */
+.nav-menu li a.active {
+    background: rgba(255, 255, 255, 0.1); /* Kotak transparan */
+    color: var(--primary-yellow) !important; /* HANYA INI YANG KUNING */
+    font-weight: bold;
+}
+
+/* --- Hero Section --- */
+#hero {
+    background: linear-gradient(rgba(13, 42, 77, 0.85), rgba(13, 42, 77, 0.85)), 
+                url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1350&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Membuat efek parallax yang bagus */
+    
+    /* Pastikan ada tinggi minimal agar hero terlihat */
+    min-height: 70vh; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--text-light);
+    padding: 0 2rem;
+}
+
+#hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+#hero p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+}
+
+.btn-primary {
+    background: var(--primary-yellow);
+    color: var(--primary-blue);
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 25px;
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+}
+
+/* --- Bagian Kartu (Tetap Ada Efek Lift Agar Bagus) --- */
+.feature-card {
+    background: #fff;
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.feature-card .icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Membagi 2 kolom */
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.education-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden; /* Agar header tidak keluar dari border-radius */
+    display: flex;
+    flex-direction: column;
+}
+
+.education-card-header {
+    background-color: #0d2a4d; /* Biru Tua sesuai gambar */
+    color: #ffffff;
+    padding: 1.2rem;
+    text-align: left;
+}
+
+.education-card-header h3 {
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.education-card-body {
+    padding: 2rem;
+    flex-grow: 1;
+}
+
+.education-card-body p {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 1.5rem;
+}
+
+.education-card-body ul {
+    list-style: none;
+    padding: 0;
+}
+
+.education-card-body ul li {
+    margin-bottom: 1.2rem;
+    padding-left: 1rem;
+    border-left: 3px solid #fecb3e; /* Border kuning di samping teks */
+    font-size: 0.95rem;
+    color: #444;
+}
+
+.education-card-body ul li strong {
+    color: #0d2a4d;
+    display: block; /* Membuat judul poin berada di atas deskripsi */
+    margin-bottom: 2px;
+}
+
+.fun-fact {
+    background-color: #f0f4f8; /* Abu-abu kebiruan pucat */
+    padding: 1.2rem;
+    border-radius: 8px;
+    border-left: 4px solid #0d2a4d; /* Garis biru tua di samping */
+    margin-top: 1rem;
+}
+
+.fun-fact p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Footer --- */
+.main-footer {
+    background-color: #0d2a4d; /* Biru Tua sesuai desain */
+    color: #ffffff;
+    padding: 4rem 0 2rem;
+    margin-top: 5rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr; /* Kolom Tentang lebih lebar */
+    gap: 3rem;
+}
+
+.footer-col h4 {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.footer-col p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #adb5bd; /* Warna teks abu-abu terang */
+    margin-bottom: 1.5rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
+}
+
+.social-icon {
+    width: 35px;
+    height: 35px;
+    border: 1px solid #adb5bd;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #adb5bd;
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+.social-icon:hover {
+    border-color: #fecb3e;
+    color: #fecb3e;
+    transform: translateY(-3px);
+}
+
+.footer-links, .footer-contact {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li, .footer-contact li {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: #adb5bd;
+}
+
+.footer-links a {
+    color: #adb5bd;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #ffffff;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-bottom p {
+    font-size: 0.85rem;
+    color: #868e96;
+}
+
+/* --- Responsif --- */
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .social-links {
+        justify-content: center;
+    }
+}

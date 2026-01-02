@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Terjadinya Gempa Bumi</title>
+    <link rel="stylesheet" href="gempa.css">
+</head>
+<body>
+    <div class="navbar-trigger" id="navbarTrigger"></div>
+    
+    <nav class="navbar" id="navbar">
+    <a href="../halaman_utama/halaman_utama.html" class="navbar-brand">
+        🌋 Simulasi Gempa
+    </a>
+    <div class="navbar-menu">
+        <a href="../halaman_utama/halaman_utama.html" class="navbar-link">Beranda</a>
+        <a href="../edukasi/index_revisi.php" class="navbar-link">Edukasi</a>
+    </div>
+</nav>
+
+    <div class="scene" id="scene">
+        <div class="earth-layer core"></div>
+        <div class="earth-layer mantle"></div>
+        <div class="earth-layer crust"></div>
+        
+        <div class="tectonic-plate plate-left" id="plateLeft">
+            <div class="plate-texture"></div>
+            <div class="plate-label">Lempeng A</div>
+            <div class="plate-arrow">→</div>
+        </div>
+        <div class="tectonic-plate plate-right" id="plateRight">
+            <div class="plate-texture"></div>
+            <div class="plate-label">Lempeng B</div>
+            <div class="plate-arrow">←</div>
+        </div>
+        
+        <div class="fault-line" id="faultLine"></div>
+        
+        <div class="building-container" id="buildingContainer">
+            <div class="building building-1" id="building1">
+                <div class="windows">
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                </div>
+            </div>
+            <div class="building building-2" id="building2">
+                <div class="windows">
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                </div>
+            </div>
+            <div class="building building-3" id="building3">
+                <div class="windows">
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                </div>
+            </div>
+            <div class="building building-4" id="building4">
+                <div class="windows">
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                </div>
+            </div>
+            <div class="building building-5" id="building5">
+                <div class="windows">
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div><div class="window"></div>
+                    <div class="window"></div><div class="window"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-panel" id="infoPanel">
+        <h2>🌍 Proses Terjadinya Gempa</h2>
+        <div class="stage" id="stage1">
+            <div class="stage-title">1. Tekanan Lempeng</div>
+            <div class="stage-desc">Lempeng tektonik bergerak dan saling bertemu, menciptakan tekanan yang sangat besar di zona tumbukan.</div>
+        </div>
+        <div class="stage" id="stage2">
+            <div class="stage-title">2. Pembentukan Patahan</div>
+            <div class="stage-desc">Tekanan terus meningkat hingga batuan tidak mampu menahan, terjadi patahan (fault) di kerak bumi.</div>
+        </div>
+        <div class="stage" id="stage3">
+            <div class="stage-title">3. Pelepasan Energi</div>
+            <div class="stage-desc">Energi tersimpan dilepaskan secara tiba-tiba, menghasilkan gelombang seismik yang menyebar ke segala arah.</div>
+        </div>
+        <div class="stage" id="stage4">
+            <div class="stage-title">4. Gempa Bumi</div>
+            <div class="stage-desc">Gelombang seismik mencapai permukaan, menyebabkan tanah bergetar dan bangunan bergoyang atau runtuh.</div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="startBtn">▶ Mulai Simulasi</button>
+    </div>
+
+    <div class="magnitude-display" id="magnitudeDisplay">7.2 SR</div>
+
+    <script src="gempa.js"></script>
+</body>
+</html>

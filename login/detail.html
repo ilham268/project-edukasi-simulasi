@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Materi - GeoEdu</title>
+    <link rel="stylesheet" href="../edukasi/index_revisi.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .detail-container { max-width: 800px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .breadcrumb { margin-bottom: 1rem; color: #666; }
+        .breadcrumb a { text-decoration: none; color: #0d2a4d; font-weight: bold; }
+        .detail-title { font-size: 2.5rem; color: #0d2a4d; margin-bottom: 1rem; line-height: 1.2; }
+        .detail-media { width: 100%; margin-bottom: 2rem; border-radius: 10px; overflow: hidden; }
+        .detail-media img, .detail-media iframe { width: 100%; display: block; }
+        .detail-media iframe { height: 450px; }
+        .detail-content { font-size: 1.1rem; line-height: 1.8; color: #333; text-align: justify; }
+        .detail-content img { max-width: 100%; height: auto; display: block; margin: 20px auto; border-radius: 10px; }
+        .detail-content iframe { max-width: 100%; display: block; margin: 20px auto; }
+        .btn-back { display: inline-block; margin-top: 2rem; text-decoration: none; color: #0d2a4d; font-weight: bold; border: 2px solid #0d2a4d; padding: 10px 20px; border-radius: 50px; transition: 0.3s; }
+        .btn-back:hover { background: #0d2a4d; color: white; }
+        @media (max-width: 600px) { .detail-title { font-size: 1.8rem; } .detail-media iframe { height: 250px; } .detail-container { padding: 1.5rem; margin: 1rem; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-wrapper">
+            <a href="../halaman utama/halaman utama.html" class="logo"><span>G</span> GeoEdu</a>
+            <ul><li><a href="../edukasi/index revisi.html">Kembali ke Daftar</a></li></ul>
+        </div>
+    </nav>
+
+    <div class="detail-container">
+        <div class="breadcrumb"><a href="../edukasi/index revisi.html">Edukasi</a> &rsaquo; <span id="bread-kategori">...</span></div>
+        <h1 id="detail-judul" class="detail-title">Memuat...</h1>
+        <div style="margin-bottom: 2rem;"><span id="detail-badge" class="badge">...</span></div>
+        <div id="detail-media-wrapper" class="detail-media"></div>
+        <div id="detail-deskripsi" class="detail-content"></div>
+        <a href="../edukasi/index revisi.html" class="btn-back">&larr; Kembali</a>
+    </div>
+
+    <footer><div class="footer-bottom"><p>&copy; 2025 GeoEdu.</p></div></footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const idMateri = params.get('id');
+            const materiList = JSON.parse(localStorage.getItem('geoEduMateri')) || [];
+            const materi = materiList.find(item => item.id == idMateri);
+
+            if (materi) {
+                document.getElementById('detail-judul').textContent = materi.judul;
+                document.getElementById('bread-kategori').textContent = materi.judul;
+                const badge = document.getElementById('detail-badge');
+                badge.textContent = materi.kategori;
+                badge.className = `badge ${materi.kategori}`;
+                
+                // Ubah enter menjadi <br>
+                document.getElementById('detail-deskripsi').innerHTML = materi.deskripsi.replace(/\n/g, '<br>');
+
+                const mediaWrapper = document.getElementById('detail-media-wrapper');
+                if (materi.tipe === 'video') {
+                    let vUrl = materi.url;
+                    if(vUrl.includes('youtube.com/watch')) vUrl = vUrl.replace('watch?v=', 'embed/');
+                    else if (vUrl.includes('youtu.be/')) vUrl = vUrl.replace('youtu.be/', 'www.youtube.com/embed/');
+                    mediaWrapper.innerHTML = `<iframe src="${vUrl}" frameborder="0" allowfullscreen></iframe>`;
+                } else {
+                    mediaWrapper.innerHTML = `<img src="${materi.url}" alt="${materi.judul}">`;
+                }
+            } else {
+                document.querySelector('.detail-container').innerHTML = `<h2 style="text-align:center">Materi Tidak Ditemukan</h2><a href="halaman edukasi.html" class="btn-back">Kembali</a>`;
+            }
+        });
+    </script>
+</body>
+</html>

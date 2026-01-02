@@ -1,0 +1,468 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    transition: background 2s ease;
+    margin: 0;
+    padding: 0;
+}
+
+body.dark-sky {
+    background: linear-gradient(to bottom, #2C3E50 0%, #4A5F7F 100%);
+}
+
+.scene {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+}
+
+/* Matahari */
+.sun {
+    position: fixed;
+    top: 5vh;
+    right: 8vw;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #FFD700, #FFA500);
+    border-radius: 50%;
+    box-shadow: 0 0 60px rgba(255, 215, 0, 0.8);
+    z-index: 1;
+}
+
+.sun.heating {
+    animation: heating-glow 2s ease-in-out infinite;
+}
+
+@keyframes heating-glow {
+    0%, 100% { 
+        box-shadow: 0 0 80px rgba(255, 215, 0, 0.9), 0 0 120px rgba(255, 140, 0, 0.6);
+        filter: brightness(1.2);
+        transform: scale(1.05);
+    }
+    50% { 
+        box-shadow: 0 0 120px rgba(255, 140, 0, 1), 0 0 180px rgba(255, 69, 0, 0.8);
+        filter: brightness(1.5);
+        transform: scale(1.15);
+    }
+}
+
+/* Efek Panas di Air */
+.heat-wave {
+    position: fixed;
+    bottom: 20vh;
+    width: 100%;
+    height: 50px;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 200, 100, 0.3) 10px,
+        transparent 20px
+    );
+    animation: heat-shimmer 1.5s ease-in-out infinite;
+    z-index: 3;
+}
+
+@keyframes heat-shimmer {
+    0%, 100% { 
+        transform: translateX(0) scaleY(1);
+        opacity: 0.5;
+    }
+    50% { 
+        transform: translateX(10px) scaleY(1.2);
+        opacity: 0.8;
+    }
+}
+
+/* Laut/Air */
+.water {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 20vh;
+    min-height: 120px;
+    background: linear-gradient(to bottom, #4A90E2, #2E5C8A);
+    overflow: hidden;
+}
+
+.wave {
+    position: absolute;
+    bottom: 0;
+    width: 200%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,60 Q300,20 600,60 T1200,60 L1200,120 L0,120 Z" fill="%235BA3E2"/></svg>');
+    background-size: 600px 100%;
+    animation: wave 8s linear infinite;
+}
+
+@keyframes wave {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-600px); }
+}
+
+/* Partikel Evaporasi */
+.evaporation-particle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(200, 220, 255, 0.4));
+    border-radius: 50%;
+    animation: evaporate 5s ease-out infinite;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
+
+@keyframes evaporate {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-450px) scale(0.5);
+        opacity: 0;
+    }
+}
+
+/* Awan */
+.cloud {
+    position: absolute;
+    display: flex;
+    align-items: flex-end;
+    z-index: 10;
+}
+
+.cloud-part {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    position: relative;
+}
+
+.cloud.forming {
+    animation: cloudForm 3s ease-out forwards;
+}
+
+@keyframes cloudForm {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.cloud.dark {
+    filter: brightness(0.4);
+}
+
+/* Tetesan Hujan */
+.raindrop {
+    position: absolute;
+    width: 2px;
+    height: 20px;
+    background: linear-gradient(to bottom, rgba(174, 194, 224, 0.8), rgba(174, 194, 224, 0.3));
+    animation: fall 1.5s linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* Panel Informasi */
+.info-panel {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 350px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: transform 0.3s ease, opacity 0.3s ease, top 0.4s ease;
+}
+
+.info-panel.navbar-visible {
+    top: 80px;
+}
+
+.info-panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+    .info-panel {
+        max-width: 280px;
+        padding: 15px;
+        font-size: 14px;
+    }
+    
+    .info-panel.navbar-visible {
+        top: 70px;
+    }
+}
+
+@media (max-width: 480px) {
+    .info-panel {
+        left: 10px;
+        right: 10px;
+        max-width: none;
+        padding: 12px;
+    }
+    
+    .info-panel.navbar-visible {
+        top: 60px;
+    }
+}
+
+.info-panel h2 {
+    color: #2E5C8A;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.stage {
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border-left: 4px solid #ddd;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.stage:hover {
+    transform: translateX(5px);
+    background: #f0f4f8;
+}
+
+.stage.active {
+    background: #E3F2FD;
+    border-left-color: #2196F3;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+    transform: scale(1.02);
+}
+
+.stage.active:hover {
+    transform: scale(1.02) translateX(5px);
+}
+
+.stage-title {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.stage-desc {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Kontrol */
+.controls {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px 30px;
+    border-radius: 50px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+@media (max-width: 480px) {
+    .controls {
+        bottom: 10px;
+        padding: 12px 20px;
+    }
+}
+
+button {
+    background: #2196F3;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+}
+
+button:hover {
+    background: #1976D2;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(33, 150, 243, 0.5);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+}
+
+button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+@media (max-width: 480px) {
+    button {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}
+
+/* Label Proses */
+.process-label {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #2196F3;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    opacity: 0;
+    animation: fadeInOut 3s ease-in-out infinite;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: -80px;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 15px 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 2000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: top 0.4s ease;
+}
+
+.navbar.visible {
+    top: 0;
+}
+
+.navbar-trigger {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    z-index: 1999;
+}
+
+.navbar-brand {
+    font-size: 20px;
+    font-weight: bold;
+    color: #2196F3;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.navbar-menu {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.navbar-link {
+    color: #333;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.navbar-link:hover {
+    background: rgba(33, 150, 243, 0.1);
+    color: #2196F3;
+    transform: translateY(-2px);
+}
+
+.navbar-link.active {
+    background: #2196F3 !important;
+    color: white !important;
+    font-weight: bold !important;
+}
+
+.navbar-link.active:hover {
+    background: #1976D2 !important;
+    color: white !important;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 20px;
+    }
+
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    .navbar-menu {
+        gap: 10px;
+    }
+
+    .navbar-link {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 10px 15px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .navbar-menu {
+        width: 100%;
+        justify-content: center;
+    }
+}
